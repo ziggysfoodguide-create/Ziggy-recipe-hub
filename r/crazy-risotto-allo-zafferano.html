@@ -71,8 +71,24 @@ h1.recipe-title{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:c
 .hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 @media (min-width:780px){.hero-photo{margin:0 0 30px;border-radius:6px}}
 .recipe-twist{font-family:'Fraunces',Georgia,serif;font-size:1.18rem;line-height:1.55;font-style:italic;color:var(--ink);margin:0 0 32px;padding-left:14px;border-left:3px solid var(--red)}
-.ig-link{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid var(--red);color:var(--red);padding:8px 16px;border-radius:24px;font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:32px}
-.ig-link:hover{background:var(--red);color:#fff;text-decoration:none}
+.action-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px}
+.ig-link, .print-link{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid var(--red);color:var(--red);padding:8px 16px;border-radius:24px;font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;font-family:inherit}
+.ig-link:hover, .print-link:hover{background:var(--red);color:#fff;text-decoration:none}
+
+/* Print-specific styles: hide chrome, show content only */
+@media print{
+  header, footer, .vichy, .cta, .related, .breadcrumb, .lang-toggle, .action-row, iframe{display:none !important}
+  main{max-width:100%; padding:0}
+  body{background:#fff; color:#000; font-size:12pt; line-height:1.5}
+  .hero-photo{margin:0 0 20px}
+  .hero-photo img{max-height:50vh; width:auto; margin:0 auto}
+  h1.recipe-title{font-size:28pt}
+  h2.section-title{font-size:16pt; break-after:avoid}
+  .recipe-twist{font-size:12pt}
+  ol.steps li, ul.ingredients li{break-inside:avoid}
+  .recipe-notes, .recipe-tip{break-inside:avoid; background:#f5f5f5}
+  a{color:#000; text-decoration:none}
+}
 section.recipe-section{margin-bottom:38px}
 h2.section-title{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:1.5rem;color:var(--ink);margin:0 0 16px;display:flex;align-items:baseline;gap:10px}
 h2.section-title::after{content:'';flex:1;height:1px;background:var(--line)}
@@ -150,7 +166,7 @@ footer .copy a{color:var(--ink-dim);margin:0 6px}
   <span data-lang="en" hidden>Saffron risotto cooked all&#x27;onda, finished with a gremolata of crispy guanciale, parsley and lemon zest.</span>
   <span data-lang="es" hidden>Risotto de azafrán cocinado all&#x27;onda, rematado con una gremolata de guanciale crujiente, perejil y ralladura de limón.</span>
 </p>
-<a class="ig-link" href="https://www.instagram.com/reel/De2EGzFAV-L/" target="_blank" rel="noopener"><span data-i18n="watchIg">Ver no Instagram</span> ↗</a>
+<div class="action-row"><a class="ig-link" href="https://www.instagram.com/reel/De2EGzFAV-L/" target="_blank" rel="noopener"><span data-i18n="watchIg">Ver no Instagram</span> ↗</a><button class="print-link" onclick="window.print()" type="button">🖨 <span data-i18n="printBtn">Imprimir / Guardar PDF</span></button></div>
 <section class="recipe-section">
   <h2 class="section-title" data-i18n="ingredientsTitle">Ingredientes</h2>
   <ul class="ingredients" data-lang="pt"><li>0,2 g de pistilos de açafrão (+ alguns para decorar)</li>
@@ -257,9 +273,9 @@ footer .copy a{color:var(--ink-dim);margin:0 6px}
 <script>
 (function(){
   var ui = {
-    pt: {navAll:'Todas receitas', breadHome:'Início', watchIg:'Ver no Instagram', ingredientsTitle:'Ingredientes', stepsTitle:'Preparação', chefNotes:'Notas do Chef', chefTip:'Dica do Chef', ctaTitle:'Gostaste desta receita?', ctaSub:'Recebe 1 receita Crazy nova por semana no teu email. Sem spam.', ctaBtn:'Subscrever', emailPh:'o teu email', relatedTitle:'Receitas relacionadas'},
-    en: {navAll:'All recipes', breadHome:'Home', watchIg:'View on Instagram', ingredientsTitle:'Ingredients', stepsTitle:'Method', chefNotes:"Chef's notes", chefTip:"Chef's tip", ctaTitle:'Loved this recipe?', ctaSub:'Get a new Crazy recipe every week. No spam.', ctaBtn:'Subscribe', emailPh:'your email', relatedTitle:'Related recipes'},
-    es: {navAll:'Todas las recetas', breadHome:'Inicio', watchIg:'Ver en Instagram', ingredientsTitle:'Ingredientes', stepsTitle:'Preparación', chefNotes:'Notas del Chef', chefTip:'Consejo del Chef', ctaTitle:'¿Te gustó esta receta?', ctaSub:'Recibe una receta Crazy nueva cada semana. Sin spam.', ctaBtn:'Suscribirme', emailPh:'tu email', relatedTitle:'Recetas relacionadas'}
+    pt: {navAll:'Todas receitas', breadHome:'Início', watchIg:'Ver no Instagram', printBtn:'Imprimir / Guardar PDF', ingredientsTitle:'Ingredientes', stepsTitle:'Preparação', chefNotes:'Notas do Chef', chefTip:'Dica do Chef', ctaTitle:'Gostaste desta receita?', ctaSub:'Recebe 1 receita Crazy nova por semana no teu email. Sem spam.', ctaBtn:'Subscrever', emailPh:'o teu email', relatedTitle:'Receitas relacionadas'},
+    en: {navAll:'All recipes', breadHome:'Home', watchIg:'View on Instagram', printBtn:'Print / Save as PDF', ingredientsTitle:'Ingredients', stepsTitle:'Method', chefNotes:"Chef's notes", chefTip:"Chef's tip", ctaTitle:'Loved this recipe?', ctaSub:'Get a new Crazy recipe every week. No spam.', ctaBtn:'Subscribe', emailPh:'your email', relatedTitle:'Related recipes'},
+    es: {navAll:'Todas las recetas', breadHome:'Inicio', watchIg:'Ver en Instagram', printBtn:'Imprimir / Guardar PDF', ingredientsTitle:'Ingredientes', stepsTitle:'Preparación', chefNotes:'Notas del Chef', chefTip:'Consejo del Chef', ctaTitle:'¿Te gustó esta receta?', ctaSub:'Recibe una receta Crazy nueva cada semana. Sin spam.', ctaBtn:'Suscribirme', emailPh:'tu email', relatedTitle:'Recetas relacionadas'}
   };
   function getLang(){
     try {
