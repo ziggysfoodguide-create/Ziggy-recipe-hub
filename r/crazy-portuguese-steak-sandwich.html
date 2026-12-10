@@ -9,6 +9,8 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ziggysfoodguide.com/r/crazy-portuguese-steak-sandwich.html">
 <link rel="alternate" hreflang="pt-PT" href="https://ziggysfoodguide.com/r/crazy-portuguese-steak-sandwich.html">
+<link rel="alternate" hreflang="en" href="https://ziggysfoodguide.com/r/crazy-portuguese-steak-sandwich.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://ziggysfoodguide.com/r/crazy-portuguese-steak-sandwich.html?lang=es">
 <link rel="alternate" hreflang="x-default" href="https://ziggysfoodguide.com/r/crazy-portuguese-steak-sandwich.html">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -164,7 +166,7 @@ footer .copy a{color:var(--ink-dim);margin:0 6px}
   <span data-lang="en" hidden>Garlic butter made from scratch, with the garlic cloves kept and used as a filling alongside the steak.</span>
   <span data-lang="es" hidden>Mantequilla de ajo hecha desde cero, con los ajos separados y usados como relleno junto con la carne.</span>
 </p>
-<div class="action-row"><a class="ig-link" href="https://www.instagram.com/reel/DWZoZLcgGMf/" target="_blank" rel="noopener"><span data-i18n="watchIg">Ver no Instagram</span> ↗</a><button class="print-link" onclick="window.print()" type="button">🖨 <span data-i18n="printBtn">Imprimir / Guardar PDF</span></button></div>
+<div class="action-row"><a class="ig-link" href="https://www.instagram.com/reel/DWZoZLcgGMf/" target="_blank" rel="noopener"><span data-i18n="watchIg">Ver no Instagram</span> ↗</a><button class="print-link" id="printBtn" type="button">🖨 <span data-i18n="printBtn">Imprimir / Guardar PDF</span></button></div>
 <section class="recipe-section">
   <h2 class="section-title" data-i18n="ingredientsTitle">Ingredientes</h2>
   <ul class="ingredients" data-lang="pt"><li>4 pães rústicos</li>
@@ -272,6 +274,25 @@ footer .copy a{color:var(--ink-dim);margin:0 6px}
     b.addEventListener('click', function(){ setLang(b.dataset.lang); });
   });
   setLang(getLang());
+  // Print button — robust handler, iOS Safari has quirks with window.print()
+  var printBtn = document.getElementById('printBtn');
+  if(printBtn){
+    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    var iosMsg = {
+      pt: 'No iPhone/iPad: toca no ícone de Partilhar do Safari (abaixo) → desliza até "Imprimir" ou "Opções" → "Guardar em PDF".',
+      en: 'On iPhone/iPad: tap the Safari Share icon (bottom) → scroll to "Print" or "Options" → "Save as PDF".',
+      es: 'En iPhone/iPad: pulsa el icono Compartir de Safari (abajo) → desliza hasta "Imprimir" u "Opciones" → "Guardar en PDF".'
+    };
+    printBtn.addEventListener('click', function(ev){
+      ev.preventDefault();
+      if(isIOS){
+        alert(iosMsg[getLang()] || iosMsg.pt);
+        return;
+      }
+      try { window.print(); } catch(e) { alert(iosMsg[getLang()] || iosMsg.pt); }
+    });
+  }
+
   var form = document.getElementById('recipeNewsletter');
   if(form){
     form.addEventListener('submit', function(e){
