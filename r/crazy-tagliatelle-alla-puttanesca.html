@@ -250,7 +250,7 @@ footer .copy a{color:var(--ink-dim);margin:0 6px}
   </form>
   <iframe name="recipe_sink" style="display:none" tabindex="-1" aria-hidden="true"></iframe>
 </div>
-<section class="related"><h2 class="section-title" data-i18n="relatedTitle">Receitas relacionadas</h2><div class="related-grid"><a class="related-card" href="/r/crazy-carbonara.html"><img src="/photos/crazy-carbonara.webp" alt="Crazy Carbonara" loading="lazy" width="400" height="300"><div class="rc-body"><h4>Crazy Carbonara</h4><div class="rc-tag">Crazy Twist</div></div></a><a class="related-card" href="/r/crazy-kimchi-shrimp-pasta.html"><img src="/photos/crazy-kimchi-shrimp-pasta.webp" alt="Crazy Kimchi Shrimp Pasta" loading="lazy" width="400" height="300"><div class="rc-body"><h4>Crazy Kimchi Shrimp Pasta</h4><div class="rc-tag">Crazy Twist</div></div></a><a class="related-card" href="/r/crazy-calamarata-sausage-nduja.html"><img src="/photos/crazy-calamarata-sausage-nduja.webp" alt="Crazy Calamarata Sausage &amp; &#x27;Nduja" loading="lazy" width="400" height="300"><div class="rc-body"><h4>Crazy Calamarata Sausage &amp; &#x27;Nduja</h4><div class="rc-tag">Crazy Twist</div></div></a></div></section>
+<section class="related"><h2 class="section-title" data-i18n="relatedTitle">Receitas relacionadas</h2><div class="related-grid"><a class="related-card" href="/r/crazy-meatballs.html"><img src="/photos/crazy-meatballs.webp" alt="Crazy Meatballs" loading="lazy" width="400" height="300"><div class="rc-body"><h4>Crazy Meatballs</h4><div class="rc-tag">Crazy Twist</div></div></a><a class="related-card" href="/r/crazy-carbonara.html"><img src="/photos/crazy-carbonara.webp" alt="Crazy Carbonara" loading="lazy" width="400" height="300"><div class="rc-body"><h4>Crazy Carbonara</h4><div class="rc-tag">Crazy Twist</div></div></a><a class="related-card" href="/r/crazy-kimchi-shrimp-pasta.html"><img src="/photos/crazy-kimchi-shrimp-pasta.webp" alt="Crazy Kimchi Shrimp Pasta" loading="lazy" width="400" height="300"><div class="rc-body"><h4>Crazy Kimchi Shrimp Pasta</h4><div class="rc-tag">Crazy Twist</div></div></a></div></section>
 </main>
 <div class="vichy"></div>
 <footer>
@@ -280,7 +280,7 @@ footer .copy a{color:var(--ink-dim);margin:0 6px}
   function setLang(lang){
     if(!ui[lang]) return;
     document.documentElement.lang = lang === 'pt' ? 'pt-PT' : lang;
-    document.querySelectorAll('[data-lang]').forEach(function(el){ el.hidden = el.dataset.lang !== lang; });
+    document.querySelectorAll('[data-lang]').forEach(function(el){ if(el.closest('.lang-toggle')) return; el.hidden = el.dataset.lang !== lang; });
     var t = ui[lang];
     document.querySelectorAll('[data-i18n]').forEach(function(el){ var k = el.dataset.i18n; if(t[k]) el.textContent = t[k]; });
     document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ var k = el.dataset.i18nPh; if(t[k]) el.placeholder = t[k]; });

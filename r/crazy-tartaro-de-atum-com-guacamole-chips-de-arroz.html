@@ -286,7 +286,7 @@ footer .copy a{color:var(--ink-dim);margin:0 6px}
   function setLang(lang){
     if(!ui[lang]) return;
     document.documentElement.lang = lang === 'pt' ? 'pt-PT' : lang;
-    document.querySelectorAll('[data-lang]').forEach(function(el){ el.hidden = el.dataset.lang !== lang; });
+    document.querySelectorAll('[data-lang]').forEach(function(el){ if(el.closest('.lang-toggle')) return; el.hidden = el.dataset.lang !== lang; });
     var t = ui[lang];
     document.querySelectorAll('[data-i18n]').forEach(function(el){ var k = el.dataset.i18n; if(t[k]) el.textContent = t[k]; });
     document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ var k = el.dataset.i18nPh; if(t[k]) el.placeholder = t[k]; });
